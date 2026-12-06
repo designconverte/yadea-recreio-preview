@@ -438,13 +438,13 @@ body.menu-aberto .header {
 
 .header__barra { height: var(--yd-header); display: flex; align-items: center; gap: var(--sp-6); }
 
-/* Logo: a loja ainda não mandou a assinatura local (logo + nome da loja), e o
-   styleguide proíbe recriá-la em texto. Por ora, o logo YADEA (140×38), sem a
-   linha da loja: menor que a assinatura (204/166 px), para o símbolo e o
-   YADEA ficarem do tamanho que teriam nela. Com a assinatura, voltar a 204/166. */
+/* Assinatura: no styleguide, 184 px no desktop e 150 no celular (abaixo
+   disso a linha da cidade fica ilegível — seção 02). A das lojas do Rio (604–606×161,
+   como a de Itapetininga, 609×161, e a de Sorocaba, 605×161) é ~10% mais larga que a de Campinas:
+   204/166 px mantêm o símbolo e o YADEA do tamanho do styleguide. */
 .header__logo { display: flex; align-items: center; flex: none; }
-.header__logo img { width: 158px; height: auto; }
-@media (max-width: 860px) { .header__logo img { width: 128px; } }
+.header__logo img { width: 204px; height: auto; }
+@media (max-width: 860px) { .header__logo img { width: 166px; } }
 
 .header__nav { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 34px); margin-inline: auto; }
 .header__link {
@@ -1554,7 +1554,7 @@ body.menu-aberto .header {
 
 .rodape__grade > *, .institucional__corpo > *, .faq__grade > *, .porque__grade > * { min-width: 0; }
 .rodape__contato { display: grid; gap: var(--sp-8); align-content: start; }
-.rodape__logo { width: 158px; height: auto; }
+.rodape__logo { width: 203px; height: auto; }
 .rodape__blocos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-6); }
 @media (max-width: 420px) { .rodape__blocos { grid-template-columns: minmax(0, 1fr); } }
 .rodape__bloco { display: grid; gap: 6px; align-content: start; }
