@@ -149,7 +149,8 @@ const CARREGADOR = 'Bivolt automático, 110 V e 220 V';
    Botafogo). "Preço à vista" sem dizer a forma: o rótulo fica só "À vista"
    (`aVista` vazio). Orientação da loja: manter "a partir de" na GFX6
    (`aPartir`) e diferenciar à vista e parcelado na Owin (R$ 12.500 à vista;
-   R$ 13.900 em até 12x: `parcelas.total` + `emAte`). Sem parcela nos outros:
+   R$ 13.900 em até 12x). O usuário pediu (08/12/2026) a parcela, não o total:
+   "12x de R$ 1.158,33" (13.900 ÷ 12 = 1.158,33). Sem parcela nos outros:
    a tabela não traz. A Keeness não está na tabela: sem preço (o card e a
    página dela mandam ao WhatsApp). Sem `promo`: a loja não deu preço de
    campanha, então ligar um evento não muda preço nenhum. */
@@ -192,7 +193,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/owin-card.webp',
     alt: 'Scooter elétrica YADEA Owin cinza com banco vinho',
-    preco: { valor: 12500, parcelas: { vezes: 12, total: 13900, emAte: true, juros: true } },
+    preco: { valor: 12500, parcelas: { vezes: 12, parcela: 1158.33, juros: true } },
     specs: {
       velocidade: { valor: 32, unidade: 'km/h' },
       potencia: { valor: 1000, unidade: 'W', nota: 'Motor no cubo.' },
