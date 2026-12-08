@@ -1095,6 +1095,8 @@ body.menu-aberto .header {
 }
 .preco__selo::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--yd-orange-500); }
 .preco__linha { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+/* "a partir de" antes do valor (GFX6 nas lojas do Rio: orientação da loja). */
+.preco__apartir { margin-right: -4px; font-size: 13px; font-weight: 600; }
 .preco__valor { font-size: clamp(20px, 7.6cqi, 24px); font-weight: 800; font-stretch: var(--yd-wide); line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .preco__de { color: var(--yd-stone); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration-thickness: 1.5px; }
 .preco__parcelas { color: var(--yd-slate); font-size: 12px; line-height: 1.4; }

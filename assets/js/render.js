@@ -128,6 +128,7 @@ window.YADEA_RENDER = (() => {
     const parc = p.parcelas && typeof p.parcelas === 'object' ? p.parcelas : null;
     return {
       valor: emPromo ? p.promo : p.valor,
+      aPartir: Boolean(p.aPartir),
       de: emPromo ? p.valor : null,
       campanha: emPromo ? campanha.nome : null,
       ate: emPromo ? campanha.ate || null : null,
@@ -136,6 +137,8 @@ window.YADEA_RENDER = (() => {
         valor: parc.parcela ?? parc.total / parc.vezes,
         juros: Boolean(parc.juros),
         cartoes: parc.cartoes || null,
+        // `emAte`: a loja dá o TOTAL parcelado ("R$ 13.900 em até 12x"), não a parcela.
+        total: parc.emAte && parc.total ? parc.total : null,
       } : null,
     };
   }
@@ -143,11 +146,15 @@ window.YADEA_RENDER = (() => {
   /* Uma linha só para a parcela, em tom mais discreto que o preço: "ou 21x
      de R$ 441,28 no cartão" (+ bandeiras, quando a loja restringe). Com
      juros, a linha não fala neles; sem juros, diz "sem juros". */
+  /* "12x de R$ 1.158,33" ou, quando a loja dá o total, "R$ 13.900 em até 12x". */
+  function textoParcela(p) {
+    return p.total ? `${dinheiro(p.total)} em até ${p.vezes}x` : `${p.vezes}x de ${real.format(p.valor)}`;
+  }
   function parcelas(p) {
     if (!p) return '';
     const juros = p.juros ? '' : ' sem juros';
     const cartao = p.cartoes ? ` no cartão ${escapar(p.cartoes)}` : ' no cartão';
-    return `<span class="preco__parcelas">ou ${p.vezes}x de ${real.format(p.valor)}${juros}${cartao}</span>`;
+    return `<span class="preco__parcelas">ou ${textoParcela(p)}${juros}${cartao}</span>`;
   }
 
   /* Preço aprovado pela loja (06/11/2026). Na campanha: selo, preço novo e
@@ -165,7 +172,7 @@ window.YADEA_RENDER = (() => {
     return `
         <p class="preco ${classe}">
           <span class="preco__topo">${selo}<span class="preco__rotulo">${rotulo}</span></span>
-          <span class="preco__linha"><span class="preco__valor">${p.de ? '<span class="u-visually-hidden">por </span>' : ''}${dinheiro(p.valor)}</span>${de}</span>
+          <span class="preco__linha">${p.aPartir ? '<span class="preco__apartir">a partir de</span>' : ''}<span class="preco__valor">${p.de ? '<span class="u-visually-hidden">por </span>' : ''}${dinheiro(p.valor)}</span>${de}</span>
           ${parcelas(p.parcelas)}
         </p>`;
   }
@@ -354,7 +361,7 @@ window.YADEA_RENDER = (() => {
 
   return {
     escapar, real, dinheiro, ICONE_WHATS, nomeCompleto, categoriasDe, linkWhats,
-    ordenados, selos, numeros, fimDaCampanha, campanhaVigente, precoDe, parcelas, preco, eyebrow, eyebrowCurto, card, faq, palcoDe, milhar,
+    ordenados, selos, numeros, fimDaCampanha, campanhaVigente, precoDe, parcelas, textoParcela, preco, eyebrow, eyebrowCurto, card, faq, palcoDe, milhar,
     HEX_VALIDO, IMAGEM_LOCAL, paletaDe, fotosDaCor, slides, miniaturas, ficha,
     equipamentos, swatches, urlModelo,
   };
