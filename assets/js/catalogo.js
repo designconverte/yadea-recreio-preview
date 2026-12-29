@@ -153,7 +153,15 @@ const CARREGADOR = 'Bivolt automático, 110 V e 220 V';
    "12x de R$ 1.158,33" (13.900 ÷ 12 = 1.158,33). Sem parcela nos outros:
    a tabela não traz. A Keeness não está na tabela: sem preço (o card e a
    página dela mandam ao WhatsApp). Sem `promo`: a loja não deu preço de
-   campanha, então ligar um evento não muda preço nenhum. */
+   campanha, então ligar um evento não muda preço nenhum.
+   TABELA NOVA (vale a partir de 01/01/2027; mensagem repassada ao usuário
+   pela loja de Botafogo e, em 28/12/2026, pelo Ryan, da Old Lab, para o
+   Recreio; o usuário mandou aplicar já, em 29/12/2026, porque os sites só
+   entram no ar em janeiro). Recreio e Botafogo: DT3 9.900, GB60 7.900, M6-H 10.900, GFX6 12.900,
+   Owin 11.990, todos "valor à vista". A GFX6 segue "a partir de" (orientação
+   anterior da loja, que a mensagem não revogou). A Owin perdeu a parcela:
+   os 12x de R$ 1.158,33 eram dos R$ 13.900 da tabela antiga e a nova só
+   traz o à vista. Keeness continua sem preço. */
 window.YADEA_PAGAMENTO = { aVista: '' };
 window.YADEA_EVENTOS = {
   'black-november': {
@@ -193,7 +201,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/owin-card.webp',
     alt: 'Scooter elétrica YADEA Owin cinza com banco vinho',
-    preco: { valor: 12500, parcelas: { vezes: 12, parcela: 1158.33, juros: true } },
+    preco: { valor: 11990 },
     specs: {
       velocidade: { valor: 32, unidade: 'km/h' },
       potencia: { valor: 1000, unidade: 'W', nota: 'Motor no cubo.' },
@@ -239,7 +247,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/dt3-card.webp',
     alt: 'Scooter elétrica YADEA DT3 branca com baú traseiro',
-    preco: { valor: 7900 },
+    preco: { valor: 9900 },
     specs: {
       velocidade: { valor: 32, unidade: 'km/h' },
       potencia: { valor: 1000, unidade: 'W', nota: 'Motor no cubo.' },
@@ -277,7 +285,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/m6-h-card.webp',
     alt: 'Scooter elétrica YADEA M6-H creme com banco marrom',
-    preco: { valor: 9900 },
+    preco: { valor: 10900 },
     specs: {
       velocidade: { valor: 32, unidade: 'km/h', nota: 'Dois modos: 25 e 32 km/h.' },
       potencia: { valor: 1000, unidade: 'W', nota: 'Motor no cubo.' },
@@ -318,7 +326,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/gfx6-card.webp',
     alt: 'Scooter elétrica YADEA GFX6 laranja e branca',
-    preco: { valor: 11399, aPartir: true },
+    preco: { valor: 12900, aPartir: true },
     specs: {
       // A versão em inglês do mesmo site diz 30 km/h; vale a em português (e o site atual).
       velocidade: { valor: 32, unidade: 'km/h' },
@@ -407,7 +415,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/gb60-card.webp',
     alt: 'Scooter elétrica YADEA GB60 preta com quadro dourado e cesta dianteira',
-    preco: { valor: 6900 },
+    preco: { valor: 7900 },
     specs: {
       velocidade: { valor: 32, unidade: 'km/h' },
       potencia: { valor: 800, unidade: 'W', nota: 'Motor no cubo.' },
